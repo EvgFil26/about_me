@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Портфолио Евгения Филатова</title>
-<meta name="claude:search" content="Портфолио картографа и ГИС-специалиста: тематические и крупномасштабные карты, атлас Байкала, нейросетевая сегментация ортофото в QGIS, моделирование эрозии почв, радарная интерферометрия, вращаемое 3D-облако точек и планетная картография. Страница оформлена как лист атласа: карта во весь экран, панель-легенда с именем, разделы с картами, переключатель месяцев и шторка «до/после». Можно открыть любую карту крупно.">
+<meta name="claude:search" content="Портфолио картографа и ГИС-специалиста: тематические и крупномасштабные карты, атлас Байкала, нейросетевая сегментация ортофото в QGIS, моделирование эрозии почв, радарная интерферометрия, 3D-модели и планетная картография. Страница оформлена как лист атласа: карта во весь экран, панель-легенда с именем, разделы с картами, переключатели месяцев и разрешения ЦМР, шторка «до/после». Можно открыть любую карту крупно.">
 <meta name="description" content="Евгений Филатов, картограф и ГИС-специалист: карты, атлас Байкала, сегментация городской среды SAM3 + QGIS, ДЗЗ, 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,8 +76,8 @@ p{margin:0 0 .8em}a{color:var(--teal)}img{max-width:100%;display:block;height:au
       <a href="#soil"><i class="sym s6"></i><span>Эрозия почв: модель LISEM, Почвенный институт</span></a>
       <a href="#atlas"><i class="sym s1"></i><span>Атлас Байкальской природной территории</span></a>
       <a href="#thematic"><i class="sym s5"></i><span>Тематические карты: экология ЦФО, «Сахалин‑2»</span></a>
-      <a href="#large"><i class="sym s2"></i><span>Крупный масштаб: топография, лазерное сканирование, InSAR</span></a>
-      <a href="#three"><i class="sym s7"></i><span>3D: облако точек подстанции, которое можно покрутить</span></a>
+      <a href="#large"><i class="sym s2"></i><span>Крупный масштаб: топография, InSAR</span></a>
+      <a href="#three"><i class="sym s7"></i><span>3D-модели и сцены в Blender</span></a>
       <a href="#planet"><i class="sym s4"></i><span>Планетная картография и визуализация</span></a>
     </nav>
   </div>
@@ -290,14 +290,12 @@ p{margin:0 0 .8em}a{color:var(--teal)}img{max-width:100%;display:block;height:au
 
 <section class="band tint" id="large"><div class="wrap">
   <div class="sec-head">
-    <div><h2>Крупный масштаб: топография, лазерное сканирование, радарная интерферометрия</h2></div>
-    <p class="lead">Работа с точной геометрией: векторизация топокарты по условным знакам, подготовка схем и облаков точек наземного лазерного сканирования, расчёт смещений поверхности по парам снимков Sentinel‑1.</p>
+    <div><h2>Крупный масштаб: топография и радарная интерферометрия</h2></div>
+    <p class="lead">Работа с точной геометрией: векторизация топокарты по условным знакам и расчёт смещений поверхности по парам радарных снимков Sentinel‑1.</p>
   </div>
   <div class="g2">
     <figure class="m" data-full="img/adler-topo.jpg"><img src="img/adler-topo.jpg" alt="Векторизованный фрагмент топографической карты окрестностей Адлера" width="1110" height="785" loading="lazy"><figcaption><b>Векторизация топокарты, окрестности Адлера:</b> горизонтали и изобаты, дороги по классам, здания, растительность, геодезические пункты, прямоугольная сетка.</figcaption></figure>
     <figure class="m" data-full="img/sarez-insar.jpg"><img src="img/t/sarez-insar.jpg" alt="Смещения поверхности оползня у Сарезского озера по InSAR" width="1000" height="707" loading="lazy"><figcaption><b>Оползень на берегу <span class="hydro">Сарезского оз.</span>, 03.06–02.08.2023:</b> смещения по линии визирования Sentinel‑1A, обработка в SNAP, развёртывание фазы в SNAPHU.</figcaption></figure>
-    <figure class="m" data-full="img/nls-scheme.jpg"><img src="img/t/nls-scheme.jpg" alt="Схема участка наземного лазерного сканирования подстанции" width="938" height="1000" loading="lazy"><figcaption><b>Наземное лазерное сканирование подстанции:</b> границы участка моделирования, контуры оборудования и направления фотосъёмки на ортофотоплане.</figcaption></figure>
-    <figure class="m" data-full="img/nls-cloud.jpg"><img src="img/t/nls-cloud.jpg" alt="Облако точек по станциям сканирования и высота над землёй" width="1000" height="913" loading="lazy"><figcaption><b>Облако точек:</b> вклад четырёх фрагментов облака (а) и высота над землёй (б), анализ на Python. Это же облако можно покрутить в разделе 3D.</figcaption></figure>
   </div>
 </div></section>
 
@@ -326,58 +324,15 @@ p{margin:0 0 .8em}a{color:var(--teal)}img{max-width:100%;display:block;height:au
 </div></section>
 
 <style>
-.pcw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
-.pcbox{position:relative;width:100%;aspect-ratio:16/10;background:#0b1416;border:1px solid var(--rule);overflow:hidden;touch-action:none}
-.pcbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
-.pcbox canvas:active{cursor:grabbing}
-.pcmsg{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3de;font-size:15px;text-align:center;padding:20px;pointer-events:none}
-.pchint{position:absolute;left:10px;bottom:10px;background:#13242ecc;color:#fff;font-size:13px;padding:4px 9px;pointer-events:none}
-.pcside{background:var(--panel);border:1px solid var(--rule);padding:16px 18px}
-.pcside h3{margin-bottom:6px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.ctl button{min-height:40px;padding:0 14px;border:1.5px solid var(--teal);background:var(--panel);color:var(--teal);font:600 14.5px "Golos Text",sans-serif;border-radius:3px;cursor:pointer}
-.ctl button[aria-pressed=true]{background:var(--teal);color:var(--panel)}
-.ctl label{display:flex;align-items:center;gap:10px;font-size:14.5px;width:100%}
-.ctl input[type=range]{flex:1;accent-color:var(--teal);min-height:32px}
-.ramp{height:10px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin-top:4px}
-.rampl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
-.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;margin:12px 0 4px}
-.kv b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-table.ht{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
-.ht th,.ht td{padding:5px 4px;border-bottom:1px solid var(--rule);text-align:left}
-.ht td.n,.ht th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r169 img{aspect-ratio:16/9;object-fit:cover}
-@media(max-width:900px){.pcw{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pcbox{aspect-ratio:4/5}.pchint{font-size:12px;right:10px}}
 </style>
 <section class="band" id="three"><div class="wrap">
   <div class="sec-head">
-    <div><h2>3D: облако лазерного сканирования подстанции, которое можно покрутить</h2></div>
-    <p class="lead">184 тысячи точек наземного лазерного сканирования ОРУ 220 кВ после очистки, объединения четырёх фрагментов и геопривязки. Тяните мышью или пальцем, колесо меняет масштаб.</p>
+    <div><h2>3D: модели и сцены от подстанции до спутника Марса</h2></div>
+    <p class="lead">Моделирование объектов по данным съёмки, рельеф по ЦМР и космоснимкам, сцены для наглядной подачи. Всё собрано в Blender.</p>
   </div>
-  <div class="pcw">
-    <div class="pcbox" id="pcbox"><canvas id="pc" aria-label="Интерактивное облако точек подстанции"></canvas><div class="pcmsg" id="pcmsg">Облако загрузится, когда раздел появится на экране</div><span class="pchint">Вращение: перетаскивание · масштаб: колесо или щипок</span></div>
-    <div class="pcside">
-      <h3>Управление</h3>
-      <div class="ctl" role="group" aria-label="Окраска">
-        <button type="button" id="cH" aria-pressed="true">По высоте</button>
-        <button type="button" id="cG" aria-pressed="false">Серый</button>
-        <button type="button" id="cR" aria-pressed="false">Вращение</button>
-        <button type="button" id="cZ">Сбросить вид</button>
-        <label for="psz">Размер точки <input type="range" id="psz" min="1" max="8" step="0.5" value="3"></label>
-      </div>
-      <div class="ramp" aria-hidden="true"></div><div class="rampl"><span>0 м</span><span>высота над землёй</span><span>21 м</span></div>
-      <div class="kv"><span>Точек после очистки</span><b>184 294</b><span>Удалено дубликатов и выбросов</span><b>1 962</b><span>Медианный шаг между точками</span><b>4,6 см</b><span>Точек внутри участка</span><b>99,9 %</b></div>
-      <table class="ht"><thead><tr><th>Проверка высот, м</th><th class="n">НЛС</th><th class="n">ВЛС</th></tr></thead><tbody>
-        <tr><td>Выключатель ВЛ 220 кВ</td><td class="n">8,86</td><td class="n">8,26</td></tr>
-        <tr><td>Шинный разъединитель</td><td class="n">12,27</td><td class="n">11,86</td></tr>
-        <tr><td>Трансформатор напряжения</td><td class="n">6,10</td><td class="n">5,82</td></tr>
-        <tr><td>Подставные изоляторы</td><td class="n">8,13</td><td class="n">8,00</td></tr>
-      </tbody></table>
-    </div>
-  </div>
-  <div class="g2 mt r169">
-    <figure class="m" data-full="img/substation-model.jpg"><img src="img/t/substation-model.jpg" alt="3D-модели оборудования подстанции" width="1000" height="563" loading="lazy"><figcaption><b>Из облака в модель:</b> оборудование подстанции, смоделированное по данным НЛС в Blender.</figcaption></figure>
+  <div class="g2 r169">
+    <figure class="m" data-full="img/substation-model.jpg"><img src="img/t/substation-model.jpg" alt="3D-модели оборудования подстанции" width="1000" height="563" loading="lazy"><figcaption><b>Модель подстанции:</b> оборудование, построенное в Blender по данным наземного лазерного сканирования.</figcaption></figure>
     <figure class="m" data-full="img/deimos-render.jpg"><img src="img/t/deimos-render.jpg" alt="3D-сцена Деймоса на фоне Марса" width="1000" height="563" loading="lazy"><figcaption><b>Деймос на фоне Марса:</b> модель спутника и сцена в Blender.</figcaption></figure>
     <figure class="m" data-full="img/messina-3d.jpg"><img src="img/t/messina-3d.jpg" alt="3D-модель застройки в Мессине" width="1000" height="563" loading="lazy"><figcaption><b>3D-модель застройки квартала в Мессине</b> на фотореалистичной подложке.</figcaption></figure>
     <figure class="m" data-full="img/tajik-relief.jpg"><img src="img/t/tajik-relief.jpg" alt="Трёхмерная модель рельефа Таджикистана" width="1000" height="478" loading="lazy"><figcaption><b>Рельеф Таджикистана:</b> ЦМР и космоснимок, сцена в Blender.</figcaption></figure>
@@ -415,9 +370,9 @@ table.ht{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
   <div class="skills">
     <div class="sk"><h3><i class="sym s1"></i>ГИС</h3><p>QGIS (проекты, стили, макеты, плагины), ArcGIS Pro, SAS.Planet, Golden Software MapViewer</p></div>
     <div class="sk"><h3><i class="sym s5"></i>ДЗЗ</h3><p>Sentinel‑1/2, ESA SNAP и SNAPHU (DInSAR), Copernicus EO Browser, спектральные индексы</p></div>
-    <div class="sk"><h3><i class="sym s3"></i>Код и данные</h3><p>Python: geopandas, rasterio, shapely, PyQGIS, PyTorch, matplotlib; R; Go; PostgreSQL и SQL; Docker; JavaScript, d3, three.js; Git</p></div>
+    <div class="sk"><h3><i class="sym s3"></i>Код и данные</h3><p>Python: geopandas, rasterio, shapely, PyQGIS, PyTorch, matplotlib; R; Go; PostgreSQL и SQL; Docker; JavaScript и d3; Git</p></div>
     <div class="sk"><h3><i class="sym s2"></i>Картография</h3><p>Проекции, генерализация, способы изображения, системы условных знаков, макеты атласных листов</p></div>
-    <div class="sk"><h3><i class="sym s4"></i>3D и съёмка</h3><p>Blender, Agisoft Metashape, CloudCompare, облака точек НЛС</p></div>
+    <div class="sk"><h3><i class="sym s4"></i>3D и съёмка</h3><p>Blender, Agisoft Metashape, CloudCompare, облака точек</p></div>
     <div class="sk"><h3><i class="sym s6"></i>Моделирование</h3><p>OpenLISEM, RUSLE, расчленение гидрографов (grwat, SSF), гидродинамика и спутниковая альтиметрия</p></div>
   </div>
 </div></section>
@@ -533,65 +488,6 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(s=>s&&io.observe(s));
-}
-</script>
-<script src="js/three.min.js"></script>
-<script src="js/OrbitControls.js"></script>
-<script>
-{
-  const box=document.getElementById('pcbox'),cv=document.getElementById('pc'),msg=document.getElementById('pcmsg');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started=false,R,S,C,O,pts,mat,pos,meta,hcol,gcol,visible=false,raf=0;
-  const VIR=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
-  const ramp=t=>{t=Math.min(1,Math.max(0,t))*4;const i=Math.min(3,Math.floor(t)),f=t-i,a=VIR[i],b=VIR[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
-  const ok=()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
-  async function load(){
-    if(!window.THREE||!ok()){msg.textContent='Браузер не поддерживает WebGL. Статичный вид облака есть в разделе «Крупный масштаб».';return}
-    msg.textContent='Загрузка облака точек…';
-    try{
-      const res=await fetch('data/luch-nls.json');
-      if(!res.ok)throw new Error(res.status);
-      const total=+res.headers.get('Content-Length')||1550000;
-      const rd=res.body.getReader();const chunks=[];let got=0;
-      for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;msg.textContent=`Загрузка облака точек: ${(Math.min(got,total)/1048576).toFixed(1)} из ${(total/1048576).toFixed(1)} МБ`}
-      const all=new Uint8Array(got);let o=0;for(const c of chunks){all.set(c,o);o+=c.length}
-      meta=JSON.parse(new TextDecoder().decode(all));
-      const bin=atob(meta.b64),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-      build(new Uint16Array(buf.buffer,0,Math.floor(buf.length/6)*3));msg.textContent='';
-    }catch(e){msg.textContent='Не удалось загрузить облако точек. Откройте страницу через веб-сервер или GitHub Pages.'}
-  }
-  function build(q){
-    const n=q.length/3,[rx,ry,rz]=meta.range;
-    pos=new Float32Array(n*3);hcol=new Uint8Array(n*3);gcol=new Uint8Array(n*3);
-    for(let i=0;i<n;i++){
-      const x=q[i*3]/65535*rx-rx/2,y=q[i*3+1]/65535*ry-ry/2,z=q[i*3+2]/65535*rz;
-      pos[i*3]=x;pos[i*3+1]=z;pos[i*3+2]=-y;
-      const c=ramp(z/rz);hcol[i*3]=c[0];hcol[i*3+1]=c[1];hcol[i*3+2]=c[2];
-      const g=150+z/rz*100;gcol[i*3]=g;gcol[i*3+1]=g;gcol[i*3+2]=g+4;
-    }
-    R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0b1416);
-    S=new THREE.Scene();C=new THREE.PerspectiveCamera(45,1,0.5,2000);
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    const col=new THREE.BufferAttribute(new Uint8Array(hcol),3,true);g.setAttribute('color',col);
-    mat=new THREE.PointsMaterial({size:3,sizeAttenuation:false,vertexColors:true});
-    pts=new THREE.Points(g,mat);S.add(pts);
-    const grid=new THREE.GridHelper(100,10,0x2b5a57,0x1c3a38);grid.position.y=-0.05;S.add(grid);
-    C.position.set(58,42,70);O=new THREE.OrbitControls(C,cv);O.target.set(0,4,0);O.enableDamping=true;O.dampingFactor=0.08;O.maxDistance=260;O.minDistance=6;O.maxPolarAngle=Math.PI*0.495;O.autoRotateSpeed=0.7;O.autoRotate=!reduce;O.update();O.saveState();
-    document.getElementById('cR').setAttribute('aria-pressed',O.autoRotate);
-    O.addEventListener('start',()=>{if(O.autoRotate){O.autoRotate=false;document.getElementById('cR').setAttribute('aria-pressed','false')}});
-    const setCol=m=>{col.array.set(m==='h'?hcol:gcol);col.needsUpdate=true;document.getElementById('cH').setAttribute('aria-pressed',m==='h');document.getElementById('cG').setAttribute('aria-pressed',m==='g')};
-    document.getElementById('cH').onclick=()=>setCol('h');
-    document.getElementById('cG').onclick=()=>setCol('g');
-    document.getElementById('cR').onclick=()=>{O.autoRotate=!O.autoRotate;document.getElementById('cR').setAttribute('aria-pressed',O.autoRotate);loop()};
-    document.getElementById('cZ').onclick=()=>{O.reset();loop()};
-    document.getElementById('psz').oninput=e=>{mat.size=+e.target.value;loop()};
-    const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();loop()};
-    const ro=new ResizeObserver(size);ro.observe(box);size();
-    O.addEventListener('change',loop);loop();
-  }
-  function loop(){if(raf||!R)return;raf=requestAnimationFrame(()=>{raf=0;if(!visible)return;const moving=O.update();R.render(S,C);if(O.autoRotate||moving)loop()})}
-  const pio=new IntersectionObserver(es=>{es.forEach(en=>{visible=en.isIntersecting;if(visible&&!started){started=true;load()}if(visible)loop()})},{rootMargin:'300px 0px'});
-  pio.observe(box);
 }
 </script>
 </body>

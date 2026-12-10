@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио Евгения Филатова</title>
+<meta name="claude:search" content="Портфолио картографа и ГИС-специалиста: тематические и крупномасштабные карты, атлас Байкала, нейросетевая сегментация ортофото в QGIS, моделирование эрозии почв, радарная интерферометрия, вращаемое 3D-облако точек и планетная картография. Страница оформлена как лист атласа: карта во весь экран, панель-легенда с именем, разделы с картами, переключатель месяцев и шторка «до/после». Можно открыть любую карту крупно.">
+<meta name="description" content="Евгений Филатов, картограф и ГИС-специалист: карты, атлас Байкала, сегментация городской среды SAM3 + QGIS, ДЗЗ, 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&family=PT+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE  личное портфолио специалиста: спокойно, точно, как лист хорошего атласа
+   IDEA   страница ведёт себя как атлас: карта во весь лист, панель-легенда, градусная рамка, подписи вод курсивом
+   PICTURE карта водосбора Байкала во весь первый экран, поверх неё панель-легенда с именем и разделами
+   COLOUR белый лист, тушь #13242e, атласный тёмно-бирюзовый #0c4c47, морской #bfe3ee, коричневый горизонталей #b5541c
+   TYPE   Golos Text для текста и заголовков, PT Serif курсив для «гидрографических» подписей
+   LAYOUT ноутбук: карта на весь экран, легенда слева сверху; телефон: карта, затем легенда, разделы в одну колонку */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e181b);--ink:light-dark(#13242e,#e4ecea);--mut:light-dark(#4e5f66,#9db1b0);--teal:light-dark(#0c4c47,#7fd0c2);--teal-bg:light-dark(#0c4c47,#0a2f2c);--sea:light-dark(#bfe3ee,#123640);--sea-soft:light-dark(#eef7fa,#112227);--brown:light-dark(#b5541c,#f0935a);--rule:light-dark(#d5dcd8,#283a3d);--panel:light-dark(#ffffff,#132226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--teal)}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em}a{color:var(--teal)}img{max-width:100%;display:block;height:auto}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.hydro{font-family:"PT Serif",Georgia,serif;font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--sea);min-height:min(92svh,900px);display:grid;align-items:start;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero>picture,.hero>.bgimg{position:absolute;inset:0;overflow:hidden}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.tick{position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#13242e 0 56px,#fff 56px 112px);z-index:2;border-block:1px solid #13242e}
+.tick.t{top:0}.tick.b{bottom:0}
+.legend{position:relative;z-index:3;width:min(470px,100%);background:var(--panel);border:1px solid var(--ink);outline:4px solid var(--panel);outline-offset:0;box-shadow:0 0 0 5px var(--ink);padding:26px 26px 22px;margin-top:10px}
+.legend h1{font-size:clamp(36px,4.6vw,52px);font-weight:800;color:var(--ink)}
+.legend .role{font-size:20px;font-weight:600;color:var(--teal);margin:8px 0 14px}
+.legend .pitch{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600;border-radius:3px}
+.btn.f{background:var(--teal);color:var(--panel)}
+.btn:hover{filter:brightness(1.12)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.keys{border-top:1px solid var(--rule);padding-top:14px}
+.keys h3{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.keys a{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:6px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.keys a:hover span{text-decoration:underline}
+.sym{width:34px;height:20px;border:1px solid #13242e}
+.s1{background:#cfe9c4;background-image:repeating-linear-gradient(45deg,transparent 0 4px,#13242e55 4px 5px)}
+.s2{background:#fff;border:0;background:linear-gradient(transparent 6px,#b5541c 6px 8px,transparent 8px 12px,#b5541c 12px 13px,transparent 13px)}
+.s3{background:#7c8a90;position:relative}.s3::after{content:"";position:absolute;left:8px;top:5px;width:16px;height:8px;border-radius:3px;background:#ff2d28;border:1px solid #fff}
+.s4{border-radius:50%;width:20px;margin-left:7px;background:radial-gradient(circle at 35% 35%,#e9e0cf,#8c7d68)}
+.s5{background:#bfe3ee;border-color:#2a7fa8}
+.s6{background:linear-gradient(90deg,#fef0e1,#fc9272 40%,#a50f15 70%,#1fe690 70%)}
+.s7{background:#0b1416;background-image:radial-gradient(#fde725 1px,transparent 1.6px),radial-gradient(#21918c 1px,transparent 1.6px);background-size:6px 6px,5px 5px;background-position:0 0,3px 2px}
+.caption-map{position:absolute;right:max(5vw,16px);bottom:24px;z-index:3;background:color-mix(in srgb,var(--panel) 90%,transparent);padding:6px 12px;font-size:14px;color:var(--ink);border:1px solid var(--rule)}
+@media(max-width:720px){.hero{min-height:0;padding:0;display:block;background:var(--bg)}.hero .bgimg{position:relative;height:52svh;inset:auto}.legend{margin:22px 16px 30px;width:auto}.caption-map{position:static;margin:0 16px;display:inline-block}.tick.b{display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="tick t" aria-hidden="true"></div>
+  <div class="bgimg"><img src="img/baikal-basin.jpg" alt="Карта водосборного бассейна Байкала и модуля стока" width="2061" height="2200" fetchpriority="high"></div>
+  <div class="legend">
+    <h1>Евгений Филатов</h1>
+    <div class="role">Картограф, ГИС-специалист</div>
+    <p class="pitch">Магистрант кафедры картографии и геоинформатики географического факультета МГУ, техник лаборатории эрозии почв Почвенного института им. В.В. Докучаева. Составляю тематические и крупномасштабные карты, обрабатываю спутниковые, радарные и лазерные данные, автоматизирую векторизацию нейросетями в QGIS.</p>
+    <div class="btns"><a class="btn f" href="#city">Смотреть работы</a><a class="btn" href="https://github.com/EvgFil26">GitHub</a></div>
+    <nav class="keys" aria-label="Разделы">
+      <h3>Условные знаки</h3>
+      <a href="#city"><i class="sym s3"></i><span>Сегментация городской среды по ортофото: SAM3 + QGIS</span></a>
+      <a href="#soil"><i class="sym s6"></i><span>Эрозия почв: модель LISEM, Почвенный институт</span></a>
+      <a href="#atlas"><i class="sym s1"></i><span>Атлас Байкальской природной территории</span></a>
+      <a href="#thematic"><i class="sym s5"></i><span>Тематические карты: экология ЦФО, «Сахалин‑2»</span></a>
+      <a href="#large"><i class="sym s2"></i><span>Крупный масштаб: топография, лазерное сканирование, InSAR</span></a>
+      <a href="#three"><i class="sym s7"></i><span>3D: облако точек подстанции, которое можно покрутить</span></a>
+      <a href="#planet"><i class="sym s4"></i><span>Планетная картография и визуализация</span></a>
+    </nav>
+  </div>
+  <div class="caption-map">Фон: карта водосбора <span class="hydro">оз. Байкал</span> и модуля стока, из атласа ниже</div>
+  <div class="tick b" aria-hidden="true"></div>
+</header>
+
+<style>
+.toc{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:thin}
+.toc a{flex:none;padding:14px 12px;color:var(--mut);text-decoration:none;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+.toc a:hover,.toc a.on{color:var(--teal);border-bottom-color:var(--teal)}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+</style>
+<nav class="toc" aria-label="Оглавление"><div class="wrap">
+  <a href="#city">Город и ИИ</a><a href="#soil">Почвенный институт</a><a href="#atlas">Атлас Байкала</a><a href="#thematic">Тематические карты</a><a href="#large">Крупный масштаб</a><a href="#analysis">Анализ и ML</a><a href="#three">3D</a><a href="#planet">Планеты</a><a href="#skills">Инструменты</a><a href="#about">Обо мне</a>
+</div></nav>
+
+<style>
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:28px}
+.sec-head .lead{font-size:17px;color:var(--ink);margin:0}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.facts li{padding-left:20px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border:2px solid var(--brown);border-radius:50%}
+.m{margin:0;cursor:zoom-in;background:var(--panel);border:1px solid var(--rule)}
+.m img{width:100%}
+.m figcaption{padding:10px 14px 12px;font-size:14.5px;color:var(--mut);line-height:1.45;border-top:1px solid var(--rule)}
+.m figcaption b{color:var(--ink);font-weight:600}
+.m:hover{border-color:var(--teal)}
+.g2,.g3{display:grid;gap:18px;align-items:start}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt{margin-top:18px}
+.vst{display:grid;gap:18px}
+.tint{background:var(--sea-soft)}
+@media(max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr);align-items:start}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.cmp-wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+.cmp{position:relative;overflow:hidden;border:1px solid var(--rule);background:#222;aspect-ratio:1600/1000;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,55%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,55%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px #0006}
+.cmp .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#13242e;display:grid;place-items:center;font-size:20px;box-shadow:0 1px 4px #0005}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lab{position:absolute;top:10px;padding:3px 9px;background:#13242ecc;color:#fff;font-size:13px;pointer-events:none}
+.cmp .lab.l{left:10px}.cmp .lab.r{right:10px}
+.cls{background:var(--panel);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column}
+.cls h3{font-size:16px;margin-bottom:4px}.cls .note{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px;padding:3.5px 0}
+.row i{width:14px;height:14px;border:1px solid #0003}
+.row .b{height:8px;background:var(--rule);position:relative}.row .b span{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row .nm{grid-column:2;display:flex;flex-direction:column;gap:3px}
+@media(max-width:820px){.cmp-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="city"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Городская среда по снимку: от ортофото к векторным слоям за один проход</h2></div>
+    <p class="lead">Модуль <b>Sam3_QGIS</b> я написал на практике в АО «Новый старт». Он находит на снимке все объекты заданного класса по короткой текстовой подсказке или рамке-примеру и сохраняет их полигонами с привязкой и оценкой уверенности. Ниже проверка на ортофото Нижнего Манхэттена с разрешением 10 см.</p>
+  </div>
+  <div class="cmp-wrap">
+    <div class="cmp" id="cmp" style="--x:55%">
+      <img src="img/nyc-zoom-ortho.jpg" alt="Ортофото перекрёстка в Нижнем Манхэттене" width="1600" height="1000">
+      <img class="top" src="img/nyc-zoom-seg.jpg" alt="Тот же участок с выделенными автомобилями, автобусами, переходами и деревьями" width="1600" height="1000">
+      <div class="bar"></div>
+      <span class="lab l">Результат SAM3</span><span class="lab r">Снимок</span>
+      <input type="range" id="cmpr" min="0" max="100" value="55" aria-label="Положение шторки между снимком и результатом">
+    </div>
+    <div class="cls">
+      <h3>Найдено на всём снимке</h3>
+      <p class="note">Число полигонов в выходных слоях; каждый слой получен по одной английской подсказке (car, taxi, bus…)</p>
+      <div id="cls"></div>
+    </div>
+  </div>
+  <div class="g3 mt">
+    <figure class="m" data-full="img/nyc-full-seg.jpg"><img src="img/t/nyc-full-seg.jpg" alt="Сегментация всего ортофото Бэттери-парка" width="1000" height="595" loading="lazy"><figcaption><b>Весь тестовый участок,</b> Бэттери-парк и паромные причалы: 12 классов, от зданий и газонов до уличных зонтов и судов.</figcaption></figure>
+    <figure class="m" data-full="img/sam3-qgis.jpg"><img src="img/t/sam3-qgis.jpg" alt="Панель модуля Sam3_QGIS в QGIS" width="1000" height="540" loading="lazy"><figcaption><b>Панель модуля в QGIS:</b> режим, подсказка, пороги, рамки-примеры. По подсказке «grass» найдено 863 объекта.</figcaption></figure>
+    <figure class="m" data-full="img/sam3-fields.jpg"><img src="img/t/sam3-fields.jpg" alt="Сегментация сельскохозяйственных полей на космоснимке" width="1000" height="541" loading="lazy"><figcaption><b>Поля на космоснимке:</b> каждый контур поля стал отдельным полигоном.</figcaption></figure>
+  </div>
+  <div class="g2 mt">
+    <div>
+      <h3 style="margin-bottom:12px">Как устроено</h3>
+      <ul class="facts">
+        <li>Три режима: текстовая подсказка, положительные и отрицательные рамки-примеры, их сочетание.</li>
+        <li>Большой снимок режется на перекрывающиеся тайлы, у каждого своё аффинное преобразование в координаты; дубликаты на стыках убираются по IoU.</li>
+        <li>Выход в GeoPackage или Shapefile (для ArcGIS Pro) с атрибутами класса и score.</li>
+        <li>Python: PyTorch, transformers, PyQGIS, rasterio, geopandas, shapely.</li>
+        <li>Проверено на городской застройке, полях, речных долинах и промышленной площадке в Арктике.</li>
+      </ul>
+      <p class="mt">Тот же приём подходит для инвентаризации парковочных мест, пешеходных переходов и уличной инфраструктуры по свежим снимкам, с последующей ручной проверкой в ГИС.</p>
+    </div>
+    <figure class="m" data-full="img/sam3-river.jpg"><img src="img/t/sam3-river.jpg" alt="Выделение русла и стариц реки" width="1000" height="722" loading="lazy"><figcaption><b>Речная долина:</b> русло, старицы и озёра выделены по одной подсказке.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.ero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ero .stack-img{aspect-ratio:1500/1177;cursor:zoom-in}
+.res{display:flex;flex-wrap:wrap;border:1.5px solid var(--brown);border-radius:3px;overflow:hidden;width:max-content;max-width:100%;margin:6px 0 16px}
+.res button{min-height:44px;padding:0 16px;border:0;border-right:1px solid var(--brown);background:var(--panel);color:var(--brown);font:600 15px "Golos Text",sans-serif;cursor:pointer}
+.res button:last-child{border-right:0}
+.res button[aria-pressed=true]{background:var(--brown);color:var(--panel)}
+.big{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;color:var(--brown);letter-spacing:-.02em}
+.big small{font-size:18px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.bigcap{color:var(--mut);font-size:14.5px;margin:6px 0 14px}
+.rc{display:grid;gap:7px;margin:8px 0 14px}
+.rr{display:grid;grid-template-columns:13.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.rr .tr{position:relative;height:12px;background:var(--rule)}
+.rr .tr span{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--brown) 45%,transparent)}
+.rr.on .tr span{background:var(--brown)}
+.rr.ref .tr span{background:var(--teal);opacity:.75}
+.rr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.rr.on{font-weight:600}
+.scale{display:grid;grid-template-columns:13.5em minmax(0,1fr) 4.6em;gap:10px;font-size:12.5px;color:var(--mut)}
+.scale div{display:flex;justify-content:space-between}
+.elg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mut);margin-top:10px}
+.elg span{display:inline-flex;align-items:center;gap:6px}
+.elg i{width:14px;height:14px;border:1px solid #0002}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.cards3 .card{display:flex;flex-direction:column;gap:6px}
+.cards3 .card img{border:1px solid var(--rule);margin-top:auto;cursor:zoom-in}
+@media(max-width:900px){.ero{grid-template-columns:minmax(0,1fr)}.cards3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.rr,.scale{grid-template-columns:10.5em minmax(0,1fr) 4.6em}}
+@media(max-width:520px){.rr,.scale{grid-template-columns:8.6em minmax(0,1fr) 4.4em;font-size:13px}}
+</style>
+<section class="band tint" id="soil"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Почвенный институт им. В.В. Докучаева: эрозия почв по детальным ЦМР</h2></div>
+    <p class="lead">С 2025 года работаю техником в лаборатории эрозии почв ФИЦ «Почвенный институт им. В.В. Докучаева» в проекте «Цифровой двойник почв». Моделирую смыв почвы физически обоснованной моделью OpenLISEM, готовлю данные и сервисы для платформы проекта.</p>
+  </div>
+  <div class="ero">
+    <div class="stack-img" id="estack" data-full="img/lomovets-2m.jpg" role="img" aria-label="Карта темпов смыва почвы на водосборе Ломовец при разном разрешении ЦМР"></div>
+    <div>
+      <h3>Один ливень, четыре разрешения ЦМР</h3>
+      <p style="margin:8px 0 4px">Ливень 31 мая 2022 года (около 20 мм) на водосборе у с. Ломовец в Орловской области, 42 га. Рельеф из съёмки с БПЛА, генерализованный до разных шагов сетки; почвы по SoilGrids.</p>
+      <div class="res" id="res" role="group" aria-label="Разрешение ЦМР"></div>
+      <div class="big" id="ebig">13,3<small>т/га</small></div>
+      <div class="bigcap" id="ecap">средний смыв за событие при ячейке 2 м (без выбросов)</div>
+      <div class="rc" id="erc"></div>
+      <div class="scale"><span></span><div><span>0</span><span>5</span><span>10</span><span>15</span><span>20 т/га</span></div><span></span></div>
+      <div class="elg" aria-label="Легенда карты"><b style="color:var(--ink);font-weight:600;width:100%">Темпы смыва, т/га</b>
+        <span><i style="background:#a50f15"></i>&gt;30</span><span><i style="background:#de2d26"></i>20–30</span><span><i style="background:#fb6a4a"></i>15–20</span><span><i style="background:#fc9272"></i>10–15</span><span><i style="background:#fcc5ab"></i>5–10</span><span><i style="background:#fef0e1"></i>0–5</span><span><i style="background:#1fe690"></i>&lt;0, аккумуляция</span>
+      </div>
+      <p class="mt" style="font-size:15px">При шаге 2 м модель воспроизводит сеть промоин, которую дешифрировали по снимкам с БПЛА. При 30 м, как у WaTEM/SEDEM, средний смыв падает до 3,5 т/га: для событийного моделирования нужна детальная ЦМР.</p>
+    </div>
+  </div>
+  <div class="g2 mt">
+    <div class="vst">
+      <figure class="m" data-full="img/lomovets-uav.jpg"><img src="img/t/lomovets-uav.jpg" alt="Водосбор Ломовец на снимке с БПЛА" width="1000" height="707" loading="lazy"><figcaption><b>Водосбор на снимке с БПЛА:</b> по нему дешифрировали промоины дождевого стока для проверки модели.</figcaption></figure>
+      <figure class="m" data-full="img/lomovets-balance.jpg"><img src="img/t/lomovets-balance.jpg" alt="Баланс смыва и аккумуляции и поперечный разрез ложбины" width="1000" height="688" loading="lazy"><figcaption><b>Баланс смыв/аккумуляция</b> в ячейках 2 м и поперечный разрез ложбины стока: размыв в днище, отложения на склонах.</figcaption></figure>
+    </div>
+    <figure class="m" data-full="img/poster-lisem.jpg"><img src="img/t/poster-lisem.jpg" alt="Научный постер об эрозионном моделировании" width="637" height="900" loading="lazy"><figcaption><b>Постер,</b> X конференция молодых учёных «Почвоведение: горизонты будущего», Почвенный институт, сентябрь 2026. Соавтор А.В. Хирк.</figcaption></figure>
+  </div>
+  <div class="cards3 mt">
+    <div class="card"><h3>Данные и API «Цифрового двойника почв»</h3><p>Проект Почвенного института и ИСП РАН. Спроектировал схему PostgreSQL под запросы почвоведов: точки, полигоны, таблицы, статьи, метеоданные. Написал REST API на Go и загрузку метеоданных, сервисы упакованы в Docker, работа через Git с код-ревью.</p></div>
+    <div class="card"><h3>OpenLISEM по единому стандарту</h3><p>В рабочей группе «Модели» отвечаю за описание LISEM: цепочка от гранулометрии, органического вещества, ЦМР и осадков к параметрам эрозионного блока, руководство по запуску модели на своих почвенных данных.</p></div>
+    <div class="card"><h3>ЗемСкан, личный прототип</h3><p>Отчёт о рисках земельного участка по открытым данным: эрозия по RUSLE, переувлажнение, подтопление, охранные зоны. Go и Leaflet; SRTM, SoilGrids, ERA5, OpenStreetMap.</p><img src="img/t/zemscan-report.jpg" data-full="img/zemscan-report.jpg" alt="Первая страница отчёта ЗемСкан" width="763" height="1000" loading="lazy" style="max-height:170px;object-fit:cover;object-position:top"></div>
+  </div>
+</div></section>
+
+<style>
+.temp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
+.stack-img{position:relative;aspect-ratio:2061/2200;border:1px solid var(--rule);background:#fff;cursor:zoom-in}
+.stack-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease}
+.stack-img img.on{opacity:1}
+.months{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--teal);border-radius:3px;overflow:hidden;margin:14px 0 18px;width:max-content;max-width:100%}
+.months button{flex:1 1 auto;min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--teal);background:var(--panel);color:var(--teal);font:600 15px "Golos Text",sans-serif;cursor:pointer}
+.months button:last-child{border-right:0}
+.months button[aria-pressed=true]{background:var(--teal);color:var(--panel)}
+.tside img.lg{width:min(300px,70%);border:1px solid var(--rule);background:#fff}
+.tside .note{font-size:14.5px;color:var(--mut);margin-top:14px}
+@media(max-width:820px){.temp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="atlas"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Атлас Байкальской природной территории: гидрология, экология и биоресурсы на одной основе</h2></div>
+    <p class="lead">Серия карт учебного атласа на общей картографической основе: отмывка рельефа, гидрография с курсивными подписями, населённые пункты, градусная сетка. Для каждой темы подобран свой способ изображения, а оформление выдержано единым от листа к листу.</p>
+  </div>
+  <figure class="m" data-full="img/baikal-hunting.jpg"><img src="img/baikal-hunting.jpg" alt="Макет листа атласа: изменение численности охотничьих видов" width="2200" height="1705" loading="lazy"><figcaption><b>Изменение численности охотничьих видов, 2014–2024 гг.</b> Картограмма прироста и убыли по районам и структурные диаграммы по шести видам. Полный макет листа с легендой.</figcaption></figure>
+  <div class="temp mt">
+    <div class="stack-img" id="tstack" data-full="img/baikal-t-06.jpg" role="img" aria-label="Температура поверхности воды Байкала по месяцам"></div>
+    <div class="tside">
+      <h3>Температура поверхности воды, июнь – октябрь</h3>
+      <p style="margin-top:8px">Пять карт на одной основе и с одной шкалой, поэтому прогрев и остывание озера читаются как последовательность. Переключайте месяцы:</p>
+      <div class="months" id="months" role="group" aria-label="Месяц"></div>
+      <img class="lg" src="img/baikal-t-legend.png" alt="Шкала температуры воды, °C" width="641" height="700" loading="lazy">
+      <p class="note">В июне почти всё озеро холоднее 5 °C, прогрев начинается с мелководий Селенги и Баргузинского залива; к августу большая часть акватории прогревается до 13–15 °C. Нажмите на карту, чтобы открыть её крупно.</p>
+    </div>
+  </div>
+  <div class="g2 mt">
+    <figure class="m" data-full="img/baikal-basin.jpg"><img src="img/t/baikal-basin.jpg" alt="Карта водосборных бассейнов и модуля стока" width="937" height="1000" loading="lazy"><figcaption><b>Водосборные бассейны и среднемноголетний модуль стока, л/(с·км²).</b> Качественный фон по бассейнам, штриховка водосбора Байкала, изолинии стока.</figcaption></figure>
+    <figure class="m" data-full="img/baikal-bathy.jpg"><img src="img/t/baikal-bathy.jpg" alt="Батиметрическая карта Байкала" width="890" height="1000" loading="lazy"><figcaption><b>Батиметрия <span class="hydro">оз. Байкал</span>:</b> послойная окраска глубин через 100 м, до 1600 м и глубже. QGIS.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="thematic"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Тематические карты: несколько показателей на одном листе без перегрузки</h2></div>
+    <p class="lead">Экологические карты ЦФО по данным государственного доклада за 2023 год совмещают картограмму, штриховку и структурные диаграммы. Карта экологических аспектов «Сахалина‑2» собрана кодом на Python поверх космоснимка в масштабе 1:10 000.</p>
+  </div>
+  <div class="g2">
+    <figure class="m" data-full="img/cfo-centers.jpg"><img src="img/t/cfo-centers.jpg" alt="Структура и объём выбросов в региональных центрах ЦФО" width="1000" height="707" loading="lazy"><figcaption><b>Выбросы в региональных центрах ЦФО, 2023:</b> выбросы на душу (цвет), численность центра (штриховка), структура выбросов (диаграммы).</figcaption></figure>
+    <figure class="m" data-full="img/cfo-mobile.jpg"><img src="img/t/cfo-mobile.jpg" alt="Загрязнение от подвижных источников в ЦФО" width="1000" height="707" loading="lazy"><figcaption><b>Подвижные источники на душу городского населения, 2023:</b> картограмма, плотность выбросов штриховкой, доля подвижных и стационарных источников.</figcaption></figure>
+  </div>
+  <figure class="m mt" data-full="img/sakhalin-obtk.jpg"><img src="img/sakhalin-obtk.jpg" alt="Карта значимых экологических аспектов ОБТК проекта Сахалин-2" width="2200" height="1556" loading="lazy"><figcaption><b>Значимые экологические аспекты ОБТК «Сахалин‑2» на стадии эксплуатации,</b> 1:10 000, врезка 1:100 000. Зоны аварийных аспектов, СЗЗ, водоохранные зоны, ООПТ; WGS 84 / UTM 54N, подложка Esri World Imagery. Собрана на Python (matplotlib).</figcaption></figure>
+</div></section>
+
+<section class="band tint" id="large"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Крупный масштаб: топография, лазерное сканирование, радарная интерферометрия</h2></div>
+    <p class="lead">Работа с точной геометрией: векторизация топокарты по условным знакам, подготовка схем и облаков точек наземного лазерного сканирования, расчёт смещений поверхности по парам снимков Sentinel‑1.</p>
+  </div>
+  <div class="g2">
+    <figure class="m" data-full="img/adler-topo.jpg"><img src="img/adler-topo.jpg" alt="Векторизованный фрагмент топографической карты окрестностей Адлера" width="1110" height="785" loading="lazy"><figcaption><b>Векторизация топокарты, окрестности Адлера:</b> горизонтали и изобаты, дороги по классам, здания, растительность, геодезические пункты, прямоугольная сетка.</figcaption></figure>
+    <figure class="m" data-full="img/sarez-insar.jpg"><img src="img/t/sarez-insar.jpg" alt="Смещения поверхности оползня у Сарезского озера по InSAR" width="1000" height="707" loading="lazy"><figcaption><b>Оползень на берегу <span class="hydro">Сарезского оз.</span>, 03.06–02.08.2023:</b> смещения по линии визирования Sentinel‑1A, обработка в SNAP, развёртывание фазы в SNAPHU.</figcaption></figure>
+    <figure class="m" data-full="img/nls-scheme.jpg"><img src="img/t/nls-scheme.jpg" alt="Схема участка наземного лазерного сканирования подстанции" width="938" height="1000" loading="lazy"><figcaption><b>Наземное лазерное сканирование подстанции:</b> границы участка моделирования, контуры оборудования и направления фотосъёмки на ортофотоплане.</figcaption></figure>
+    <figure class="m" data-full="img/nls-cloud.jpg"><img src="img/t/nls-cloud.jpg" alt="Облако точек по станциям сканирования и высота над землёй" width="1000" height="913" loading="lazy"><figcaption><b>Облако точек:</b> вклад четырёх фрагментов облака (а) и высота над землёй (б), анализ на Python. Это же облако можно покрутить в разделе 3D.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--rule);background:var(--panel);padding:14px 16px}
+@media(min-width:821px){.ana .m{position:sticky;top:76px}}
+.card h3{font-size:16.5px;margin-bottom:4px}.card p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:820px){.ana{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="analysis"><div class="wrap">
+  <div class="ana">
+    <div>
+      <h2 style="margin-bottom:16px">Пространственный анализ и машинное обучение: карта как результат модели</h2>
+      <p class="lead" style="margin-bottom:18px">Кроме оформления карт, я строю модели по пространственным данным и проверяю их на карте ошибок.</p>
+      <div class="cards">
+        <div class="card"><h3>Классификация рельефа случайным лесом</h3><p>Прогноз трёх типов рельефа Кольского полуострова, проверка на тестовых точках.</p></div>
+        <div class="card"><h3>Пространственная регрессия и кластеризация</h3><p>Регрессия по данным Владивостока, кластеризация временных рядов для типологии районов Москвы (Python, Jupyter).</p></div>
+        <div class="card"><h3>Гидрографы и масштабно-пространственная фильтрация</h3><p>Тема магистерской работы: расчленение речных гидрографов методом SSF на R, сравнение с пакетом grwat.</p></div>
+        <div class="card"><h3>Водные маски по спектральным индексам</h3><p>NDWI, MNDWI и кластеризация без учителя для тестового набора геосервиса мониторинга снеготаяния.</p></div>
+      </div>
+    </div>
+    <figure class="m" data-full="img/kola-rf.jpg"><img src="img/kola-rf.jpg" alt="Типы рельефа Кольского полуострова по прогнозу случайного леса" width="1053" height="933" loading="lazy"><figcaption><b>Типы рельефа по прогнозу случайного леса,</b> WGS 84 / UTM 36N.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.pcw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+.pcbox{position:relative;width:100%;aspect-ratio:16/10;background:#0b1416;border:1px solid var(--rule);overflow:hidden;touch-action:none}
+.pcbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.pcbox canvas:active{cursor:grabbing}
+.pcmsg{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3de;font-size:15px;text-align:center;padding:20px;pointer-events:none}
+.pchint{position:absolute;left:10px;bottom:10px;background:#13242ecc;color:#fff;font-size:13px;padding:4px 9px;pointer-events:none}
+.pcside{background:var(--panel);border:1px solid var(--rule);padding:16px 18px}
+.pcside h3{margin-bottom:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ctl button{min-height:40px;padding:0 14px;border:1.5px solid var(--teal);background:var(--panel);color:var(--teal);font:600 14.5px "Golos Text",sans-serif;border-radius:3px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--teal);color:var(--panel)}
+.ctl label{display:flex;align-items:center;gap:10px;font-size:14.5px;width:100%}
+.ctl input[type=range]{flex:1;accent-color:var(--teal);min-height:32px}
+.ramp{height:10px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin-top:4px}
+.rampl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;margin:12px 0 4px}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.ht{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.ht th,.ht td{padding:5px 4px;border-bottom:1px solid var(--rule);text-align:left}
+.ht td.n,.ht th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r169 img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:900px){.pcw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pcbox{aspect-ratio:4/5}.pchint{font-size:12px;right:10px}}
+</style>
+<section class="band" id="three"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>3D: облако лазерного сканирования подстанции, которое можно покрутить</h2></div>
+    <p class="lead">184 тысячи точек наземного лазерного сканирования ОРУ 220 кВ после очистки, объединения четырёх фрагментов и геопривязки. Тяните мышью или пальцем, колесо меняет масштаб.</p>
+  </div>
+  <div class="pcw">
+    <div class="pcbox" id="pcbox"><canvas id="pc" aria-label="Интерактивное облако точек подстанции"></canvas><div class="pcmsg" id="pcmsg">Облако загрузится, когда раздел появится на экране</div><span class="pchint">Вращение: перетаскивание · масштаб: колесо или щипок</span></div>
+    <div class="pcside">
+      <h3>Управление</h3>
+      <div class="ctl" role="group" aria-label="Окраска">
+        <button type="button" id="cH" aria-pressed="true">По высоте</button>
+        <button type="button" id="cG" aria-pressed="false">Серый</button>
+        <button type="button" id="cR" aria-pressed="false">Вращение</button>
+        <button type="button" id="cZ">Сбросить вид</button>
+        <label for="psz">Размер точки <input type="range" id="psz" min="1" max="8" step="0.5" value="3"></label>
+      </div>
+      <div class="ramp" aria-hidden="true"></div><div class="rampl"><span>0 м</span><span>высота над землёй</span><span>21 м</span></div>
+      <div class="kv"><span>Точек после очистки</span><b>184 294</b><span>Удалено дубликатов и выбросов</span><b>1 962</b><span>Медианный шаг между точками</span><b>4,6 см</b><span>Точек внутри участка</span><b>99,9 %</b></div>
+      <table class="ht"><thead><tr><th>Проверка высот, м</th><th class="n">НЛС</th><th class="n">ВЛС</th></tr></thead><tbody>
+        <tr><td>Выключатель ВЛ 220 кВ</td><td class="n">8,86</td><td class="n">8,26</td></tr>
+        <tr><td>Шинный разъединитель</td><td class="n">12,27</td><td class="n">11,86</td></tr>
+        <tr><td>Трансформатор напряжения</td><td class="n">6,10</td><td class="n">5,82</td></tr>
+        <tr><td>Подставные изоляторы</td><td class="n">8,13</td><td class="n">8,00</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="g2 mt r169">
+    <figure class="m" data-full="img/substation-model.jpg"><img src="img/t/substation-model.jpg" alt="3D-модели оборудования подстанции" width="1000" height="563" loading="lazy"><figcaption><b>Из облака в модель:</b> оборудование подстанции, смоделированное по данным НЛС в Blender.</figcaption></figure>
+    <figure class="m" data-full="img/deimos-render.jpg"><img src="img/t/deimos-render.jpg" alt="3D-сцена Деймоса на фоне Марса" width="1000" height="563" loading="lazy"><figcaption><b>Деймос на фоне Марса:</b> модель спутника и сцена в Blender.</figcaption></figure>
+    <figure class="m" data-full="img/messina-3d.jpg"><img src="img/t/messina-3d.jpg" alt="3D-модель застройки в Мессине" width="1000" height="563" loading="lazy"><figcaption><b>3D-модель застройки квартала в Мессине</b> на фотореалистичной подложке.</figcaption></figure>
+    <figure class="m" data-full="img/tajik-relief.jpg"><img src="img/t/tajik-relief.jpg" alt="Трёхмерная модель рельефа Таджикистана" width="1000" height="478" loading="lazy"><figcaption><b>Рельеф Таджикистана:</b> ЦМР и космоснимок, сцена в Blender.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:820px){.pl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="planet"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Планетная картография и визуализация: проекции для неправильных тел</h2></div>
+    <p class="lead">Деймос не шар и не эллипсоид вращения, поэтому для его карт нужны проекции трёхосного эллипсоида. Рядом карта неба, сделанная кодом для #30DayMapChallenge.</p>
+  </div>
+  <div class="pl">
+    <div class="vst">
+      <figure class="m" data-full="img/deimos-hypso.jpg"><img src="img/t/deimos-hypso.jpg" alt="Гипсометрическая карта Деймоса" width="1000" height="707" loading="lazy"><figcaption><b>Гипсометрическая карта Деймоса:</b> цилиндрическая проекция трёхосного эллипсоида с сохранением длин вдоль меридианов, горизонтали через 0,2 км.</figcaption></figure>
+      <figure class="m" data-full="img/deimos-grid.jpg"><img src="img/t/deimos-grid.jpg" alt="Фотокарта Деймоса с картографической сеткой" width="1000" height="707" loading="lazy"><figcaption><b>Фотокарта с сеткой:</b> как задание планетоцентрических широт меняет вид сетки в той же проекции.</figcaption></figure>
+    </div>
+    <figure class="m" data-full="img/moscow-sky.jpg"><img src="img/t/moscow-sky.jpg" alt="Карта звёздного неба над Москвой" width="800" height="1000" loading="lazy"><figcaption><b>#30DayMapChallenge, день 5: «Небо над Москвой».</b> Азимутальная равнопромежуточная проекция, звёзды до 6ᵐ из Hipparcos, d3-celestial.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.sk{padding:16px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.sk h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sk p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:820px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2 style="margin-bottom:22px">Инструменты: от ГИС-пакетов до собственного кода</h2>
+  <div class="skills">
+    <div class="sk"><h3><i class="sym s1"></i>ГИС</h3><p>QGIS (проекты, стили, макеты, плагины), ArcGIS Pro, SAS.Planet, Golden Software MapViewer</p></div>
+    <div class="sk"><h3><i class="sym s5"></i>ДЗЗ</h3><p>Sentinel‑1/2, ESA SNAP и SNAPHU (DInSAR), Copernicus EO Browser, спектральные индексы</p></div>
+    <div class="sk"><h3><i class="sym s3"></i>Код и данные</h3><p>Python: geopandas, rasterio, shapely, PyQGIS, PyTorch, matplotlib; R; Go; PostgreSQL и SQL; Docker; JavaScript, d3, three.js; Git</p></div>
+    <div class="sk"><h3><i class="sym s2"></i>Картография</h3><p>Проекции, генерализация, способы изображения, системы условных знаков, макеты атласных листов</p></div>
+    <div class="sk"><h3><i class="sym s4"></i>3D и съёмка</h3><p>Blender, Agisoft Metashape, CloudCompare, облака точек НЛС</p></div>
+    <div class="sk"><h3><i class="sym s6"></i>Моделирование</h3><p>OpenLISEM, RUSLE, расчленение гидрографов (grwat, SSF), гидродинамика и спутниковая альтиметрия</p></div>
+  </div>
+</div></section>
+
+<style>
+.about{background:var(--teal-bg);color:#eaf4f1}
+.about h2{color:#fff}
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:22px}
+.about h3{color:#fff;margin-bottom:6px}
+.about p{color:#cfe3de}
+.about a{color:#fff}
+.tl{border-left:2px solid #7fd0c2;padding-left:18px;display:grid;gap:18px}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn.f{background:#fff;color:#0c4c47}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
+@media(max-width:720px){.about .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2>Обо мне: картограф с гидрологическим и программистским уклоном</h2>
+  <div class="cols">
+    <div class="tl">
+      <div><h3>Почвенный институт им. В.В. Докучаева, с 2025</h3><p>Техник лаборатории эрозии почв, проект «Цифровой двойник почв»: моделирование эрозии в OpenLISEM, база данных и API платформы.</p></div>
+      <div><h3>АО «Новый старт», практика, 2026</h3><p>Геосервис мониторинга снеготаяния по спутниковым данным: подбор снимков для калибровки, водные маски по индексам и кластеризации, модуль Sam3_QGIS для подготовки векторных слоёв.</p></div>
+      <div><h3>ООО «ПермПроектИзыскания», лето 2024</h3><p>Инженер-гидролог.</p></div>
+      <div><h3>МГУ имени М.В. Ломоносова, географический факультет</h3><p>Магистратура, кафедра картографии и геоинформатики: расчленение речных гидрографов методом масштабно-пространственной фильтрации. Бакалавриат 2021–2025, гидрология суши: уровенный режим Лены по спутниковой альтиметрии и гидродинамическому моделированию.</p></div>
+    </div>
+    <div>
+      <h3>Что могу взять на себя</h3>
+      <ul class="facts" style="color:#cfe3de">
+        <li>Создание и поддержка векторных слоёв города по снимкам и ортофото</li>
+        <li>Тематические и обзорные карты, макеты для печати и презентаций</li>
+        <li>Автоматизация рутины в QGIS на Python, разметка и проверка данных для моделей</li>
+        <li>Контроль качества: топология, атрибуты, проекции</li>
+      </ul>
+      <h3 class="mt">Доклады</h3>
+      <p>Две работы об уровенном режиме Лены на конференции ИКИ РАН по дистанционному зондированию, 2024. Постер об эрозионном моделировании на конференции «Почвоведение: горизонты будущего», 2026.</p>
+      <div class="contact mt"><a class="btn f" href="https://github.com/EvgFil26">github.com/EvgFil26</a><a class="btn" href="#top">К началу</a></div>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Евгений Филатов. Учебные и практические работы; источники данных и подложек указаны в подписях карт.</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:100;background:#0b1214;display:none;grid-template-rows:minmax(0,1fr) auto;padding:56px 16px 12px}
+.lb.open{display:grid}
+.lb .stage{overflow:auto;display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;background:#fff;cursor:zoom-in}
+.lb.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.lb.zoom .stage{place-items:start}
+.m:focus-visible,.stack-img:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.lb .cap{color:#d8e4e2;font-size:14.5px;max-width:900px;margin:10px auto 0;text-align:center}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#13242e;color:#fff;font-size:22px;cursor:pointer}
+.lb .x{top:8px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр карты">
+  <div class="stage"><img id="lbi" alt=""></div>
+  <div class="cap" id="lbc"></div>
+  <button class="x" id="lbx" aria-label="Закрыть">×</button>
+  <button class="pv" id="lbp" aria-label="Предыдущая">‹</button>
+  <button class="nx" id="lbn" aria-label="Следующая">›</button>
+</div>
+
+<script>
+{
+  const cls=[["Автомобили",959,"#ff2d28"],["Деревья",534,"#30d158"],["Пешеходные переходы",298,"#ff2d92"],["Тротуары",261,"#d6beff"],["Газоны",135,"#a8e05f"],["Автобусы",107,"#ff9500"],["Здания",93,"#6e6cf0"],["Уличные зонты",74,"#bf5af2"],["Суда",23,"#64d2ff"],["Такси",20,"#ffdc00"]];
+  const max=Math.max(...cls.map(c=>c[1]));
+  document.getElementById('cls').innerHTML=cls.map(([n,v,c])=>`<div class="row" style="--c:${c}"><i style="background:${c}"></i><div class="nm">${n}<div class="b"><span style="width:${(v/max*100).toFixed(1)}%"></span></div></div><span class="n">${v}</span></div>`).join('');
+
+  const cmp=document.getElementById('cmp'),r=document.getElementById('cmpr');
+  r.addEventListener('input',()=>cmp.style.setProperty('--x',r.value+'%'));
+
+  const months=[["06","Июнь"],["07","Июль"],["08","Август"],["09","Сентябрь"],["10","Октябрь"]];
+  const st=document.getElementById('tstack'),mb=document.getElementById('months');
+  st.innerHTML=months.map(([k,n],i)=>`<img src="img/baikal-t-${k}.jpg" alt="Температура воды Байкала, ${n.toLowerCase()}" ${i?'loading="lazy"':''} class="${i?'':'on'}">`).join('');
+  mb.innerHTML=months.map(([k,n],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
+  const imgs=[...st.querySelectorAll('img')],bs=[...mb.querySelectorAll('button')];
+  let cur=0;
+  const setM=i=>{cur=(i+months.length)%months.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===cur));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));st.dataset.full=`img/baikal-t-${months[cur][0]}.jpg`;st.dataset.cap=`Температура поверхности воды Байкала: ${months[cur][1].toLowerCase()}`};
+  setM(0);
+  bs.forEach(b=>b.addEventListener('click',()=>setM(+b.dataset.i)));
+  mb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setM(cur+(e.key==='ArrowRight'?1:-1));bs[cur].focus()}});
+
+
+  const ER=[["2","2 м",13.3],["5","5 м",18.82],["20","20 м",9.07],["30","30 м",3.46]];
+  const REF=[["Метод водороин, событие",6.8,9.4],["WaTEM/SEDEM, многолетний",8.9,13.5],["Почв.-морфол., многолетний",11,12]];
+  const fmt=v=>v.toFixed(1).replace('.',',');
+  const es=document.getElementById('estack'),rb=document.getElementById('res'),erc=document.getElementById('erc');
+  es.innerHTML=ER.map(([k,n],i)=>`<img src="img/lomovets-${k}m.jpg" alt="Темпы смыва при ячейке ЦМР ${n}" ${i?'loading="lazy"':''} class="${i?'':'on'}">`).join('');
+  rb.innerHTML=ER.map(([k,n],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
+  erc.innerHTML=ER.map(([k,n,v],i)=>`<div class="rr" data-i="${i}"><span>LISEM, ${n}</span><div class="tr"><span style="left:0;width:${v/20*100}%"></span></div><span class="v">${fmt(v)}</span></div>`).join('')+REF.map(([n,a,b])=>`<div class="rr ref"><span>${n}</span><div class="tr"><span style="left:${a/20*100}%;width:${(b-a)/20*100}%"></span></div><span class="v">${fmt(a)}–${fmt(b)}</span></div>`).join('');
+  const eimgs=[...es.querySelectorAll('img')],ebs=[...rb.querySelectorAll('button')],erows=[...erc.querySelectorAll('.rr[data-i]')];
+  let ecur=0;
+  const setE=i=>{ecur=(i+ER.length)%ER.length;const [k,n,v]=ER[ecur];eimgs.forEach((im,j)=>im.classList.toggle('on',j===ecur));ebs.forEach((b,j)=>b.setAttribute('aria-pressed',j===ecur));erows.forEach((r,j)=>r.classList.toggle('on',j===ecur));document.getElementById('ebig').innerHTML=`${fmt(v)}<small>т/га</small>`;document.getElementById('ecap').textContent=`средний смыв за событие при ячейке ${n} (без выбросов)`;es.dataset.full=`img/lomovets-${k}m.jpg`;es.dataset.cap=`Темпы смыва почвы за ливень 31.05.2022, водосбор Ломовец, ячейка ЦМР ${n}`};
+  setE(0);
+  ebs.forEach(b=>b.addEventListener('click',()=>setE(+b.dataset.i)));
+  rb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setE(ecur+(e.key==='ArrowRight'?1:-1));ebs[ecur].focus()}});
+
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+  const items=[...document.querySelectorAll('[data-full]')];
+  let li=0,last=null;
+  const show=i=>{li=(i+items.length)%items.length;const el=items[li];const im=el.tagName==='IMG'?el:el.querySelector('img');lb.classList.remove('zoom');lbi.src=el.dataset.full;lbi.alt=im?.alt||el.getAttribute('aria-label')||'';lbc.textContent=el.dataset.cap||el.querySelector('figcaption')?.textContent||im?.alt||''};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+  const close=()=>{lb.classList.remove('open');document.body.style.overflow='';lbi.removeAttribute('src');last?.focus?.()};
+  items.forEach((el,i)=>{el.tabIndex=0;el.addEventListener('click',()=>open(i));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',()=>show(li-1));
+  document.getElementById('lbn').addEventListener('click',()=>show(li+1));
+  lbi.addEventListener('click',()=>lb.classList.toggle('zoom'));
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+
+  const links=[...document.querySelectorAll('.toc a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script>
+{
+  const box=document.getElementById('pcbox'),cv=document.getElementById('pc'),msg=document.getElementById('pcmsg');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started=false,R,S,C,O,pts,mat,pos,meta,hcol,gcol,visible=false,raf=0;
+  const VIR=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+  const ramp=t=>{t=Math.min(1,Math.max(0,t))*4;const i=Math.min(3,Math.floor(t)),f=t-i,a=VIR[i],b=VIR[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+  const ok=()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
+  async function load(){
+    if(!window.THREE||!ok()){msg.textContent='Браузер не поддерживает WebGL. Статичный вид облака есть в разделе «Крупный масштаб».';return}
+    msg.textContent='Загрузка облака точек…';
+    try{
+      const res=await fetch('data/luch-nls.json');
+      if(!res.ok)throw new Error(res.status);
+      const total=+res.headers.get('Content-Length')||1550000;
+      const rd=res.body.getReader();const chunks=[];let got=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;msg.textContent=`Загрузка облака точек: ${(Math.min(got,total)/1048576).toFixed(1)} из ${(total/1048576).toFixed(1)} МБ`}
+      const all=new Uint8Array(got);let o=0;for(const c of chunks){all.set(c,o);o+=c.length}
+      meta=JSON.parse(new TextDecoder().decode(all));
+      const bin=atob(meta.b64),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+      build(new Uint16Array(buf.buffer,0,Math.floor(buf.length/6)*3));msg.textContent='';
+    }catch(e){msg.textContent='Не удалось загрузить облако точек. Откройте страницу через веб-сервер или GitHub Pages.'}
+  }
+  function build(q){
+    const n=q.length/3,[rx,ry,rz]=meta.range;
+    pos=new Float32Array(n*3);hcol=new Uint8Array(n*3);gcol=new Uint8Array(n*3);
+    for(let i=0;i<n;i++){
+      const x=q[i*3]/65535*rx-rx/2,y=q[i*3+1]/65535*ry-ry/2,z=q[i*3+2]/65535*rz;
+      pos[i*3]=x;pos[i*3+1]=z;pos[i*3+2]=-y;
+      const c=ramp(z/rz);hcol[i*3]=c[0];hcol[i*3+1]=c[1];hcol[i*3+2]=c[2];
+      const g=150+z/rz*100;gcol[i*3]=g;gcol[i*3+1]=g;gcol[i*3+2]=g+4;
+    }
+    R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0b1416);
+    S=new THREE.Scene();C=new THREE.PerspectiveCamera(45,1,0.5,2000);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const col=new THREE.BufferAttribute(new Uint8Array(hcol),3,true);g.setAttribute('color',col);
+    mat=new THREE.PointsMaterial({size:3,sizeAttenuation:false,vertexColors:true});
+    pts=new THREE.Points(g,mat);S.add(pts);
+    const grid=new THREE.GridHelper(100,10,0x2b5a57,0x1c3a38);grid.position.y=-0.05;S.add(grid);
+    C.position.set(58,42,70);O=new THREE.OrbitControls(C,cv);O.target.set(0,4,0);O.enableDamping=true;O.dampingFactor=0.08;O.maxDistance=260;O.minDistance=6;O.maxPolarAngle=Math.PI*0.495;O.autoRotateSpeed=0.7;O.autoRotate=!reduce;O.update();O.saveState();
+    document.getElementById('cR').setAttribute('aria-pressed',O.autoRotate);
+    O.addEventListener('start',()=>{if(O.autoRotate){O.autoRotate=false;document.getElementById('cR').setAttribute('aria-pressed','false')}});
+    const setCol=m=>{col.array.set(m==='h'?hcol:gcol);col.needsUpdate=true;document.getElementById('cH').setAttribute('aria-pressed',m==='h');document.getElementById('cG').setAttribute('aria-pressed',m==='g')};
+    document.getElementById('cH').onclick=()=>setCol('h');
+    document.getElementById('cG').onclick=()=>setCol('g');
+    document.getElementById('cR').onclick=()=>{O.autoRotate=!O.autoRotate;document.getElementById('cR').setAttribute('aria-pressed',O.autoRotate);loop()};
+    document.getElementById('cZ').onclick=()=>{O.reset();loop()};
+    document.getElementById('psz').oninput=e=>{mat.size=+e.target.value;loop()};
+    const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();loop()};
+    const ro=new ResizeObserver(size);ro.observe(box);size();
+    O.addEventListener('change',loop);loop();
+  }
+  function loop(){if(raf||!R)return;raf=requestAnimationFrame(()=>{raf=0;if(!visible)return;const moving=O.update();R.render(S,C);if(O.autoRotate||moving)loop()})}
+  const pio=new IntersectionObserver(es=>{es.forEach(en=>{visible=en.isIntersecting;if(visible&&!started){started=true;load()}if(visible)loop()})},{rootMargin:'300px 0px'});
+  pio.observe(box);
+}
+</script>
+</body>
+</html>
